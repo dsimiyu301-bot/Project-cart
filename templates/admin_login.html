@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Sign In — WebsiteStore</title>
+  <meta name="theme-color" content="#18212f">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-auth-body">
+  {% include '_icons.html' %}
+
+  <main class="admin-auth">
+    <section class="admin-auth-brand">
+      <a class="brand brand-footer" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="false">
+          <svg viewBox="0 0 32 32"><path d="M7 9h18l-2 17H9L7 9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m13 17-2 2 2 2M19 17l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>Website<span>Store</span></strong><small>by Daniel Simiyu</small></span>
+      </a>
+      <div class="admin-auth-copy">
+        <span class="eyebrow eyebrow-dark">Private area</span>
+      </div>
+      <p class="admin-auth-foot">Authorised access only · {{ current_year }} WebsiteStore</p>
+    </section>
+
+    <section class="admin-auth-form-wrap">
+      <div class="admin-login-card">
+        <div class="admin-login-head">
+          <span class="admin-login-icon"><svg class="icon"><use href="#icon-lock"></use></svg></span>
+          <h2>Sign in to admin</h2>
+          <p>Enter the email and password configured for your WebsiteStore site.</p>
+        </div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="admin-email">Admin email</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+          </div>
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <div class="password-wrap">
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <button class="password-toggle" type="button" data-toggle-password aria-label="Show password"><svg class="icon icon-18"><use href="#icon-eye"></use></svg></button>
+            </div>
+          </div>
+          <div class="form-error" id="admin-login-error" role="alert" hidden></div>
+          <button class="btn btn-primary btn-block btn-lg" id="admin-login-submit" type="submit">
+            <svg class="icon icon-18"><use href="#icon-lock"></use></svg>
+            <span>Sign in securely</span>
+          </button>
+        </form>
+
+        <div class="admin-login-links">
+          <a href="{{ url_for('home') }}"><svg class="icon icon-14"><use href="#icon-arrow-left"></use></svg> Back to the shop</a>
+          <a href="{{ url_for('custom_page') }}">Need help?</a>
+        </div>
+
+        <div class="admin-login-note">
+          <svg class="icon icon-16"><use href="#icon-shield"></use></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/admin-login.js') }}" defer></script>
+</body>
+</html>

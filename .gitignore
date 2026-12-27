@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.deps/
+.wheels/
+.pytest_cache/
+
+# Local database and secrets
+instance/*.sqlite3
+instance/*.sqlite3-*
+instance/secret_key
+.env
+*.db
+
+# Local tooling and screenshots
+.tmp/
+.edge-profile*/
+.projectkart-tests-*/
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

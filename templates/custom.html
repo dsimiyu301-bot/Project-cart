@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Request a Custom Website or System — WwebsiteStore{% endblock %}
+{% block description %}Describe the website or system you need. Daniel Simiyu will reply with a scope, price and realistic delivery timeline.{% endblock %}
+{% block body_class %}page-custom{% endblock %}
+
+{% block content %}
+<section class="page-hero custom-hero">
+  <div class="container page-hero-row">
+    <div>
+      <span class="eyebrow eyebrow-dark">Custom builds</span>
+      <h1>Your idea, scoped properly.</h1>
+      <p>Not every project fits a package. Tell me what you are trying to achieve and I will come back with a clear plan, a fixed price and a delivery date.</p>
+      <ul class="hero-checks hero-checks-dark">
+        <li><svg class="icon icon-16"><use href="#icon-check"></use></svg> Reply within one working day</li>
+        <li><svg class="icon icon-16"><use href="#icon-check"></use></svg> No obligation to proceed</li>
+        <li><svg class="icon icon-16"><use href="#icon-check"></use></svg> You speak directly to the developer</li>
+      </ul>
+    </div>
+    <span class="page-hero-icon page-hero-icon-lg"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+  </div>
+</section>
+
+<section class="custom-section">
+  <div class="container custom-grid">
+    <div class="custom-form-column">
+      <div class="custom-form-card" id="custom-form-wrap">
+        <div class="form-card-head">
+          <span class="form-step">01</span>
+          <div><h2>Tell me about the project</h2><p>The more detail you share, the more accurate my quote.</p></div>
+        </div>
+
+        <form id="custom-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custom-name">Full name <span>*</span></label>
+              <input id="custom-name" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="custom-phone">Phone / WhatsApp <span>*</span></label>
+              <input id="custom-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0727 303 107" required maxlength="30">
+            </div>
+            <div class="field field-full">
+              <label for="custom-email">Email address <span>*</span></label>
+              <input id="custom-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="custom-type">What do you need? <span>*</span></label>
+              <select id="custom-type" name="project_type" required>
+                <option value="">Choose a project type</option>
+                <option>Business website</option>
+                <option>Online store</option>
+                <option>School / college system</option>
+                <option>Booking website</option>
+                <option>SACCO / finance system</option>
+                <option>Client portal / dashboard</option>
+                <option>Landing page</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custom-budget">Budget range <span>*</span></label>
+              <select id="custom-budget" name="budget" required>
+                <option value="">Choose a range</option>
+                <option>Under KSh 20,000</option>
+                <option>KSh 20,000 – 50,000</option>
+                <option>KSh 50,000 – 100,000</option>
+                <option>KSh 100,000 – 200,000</option>
+                <option>Over KSh 200,000</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custom-timeline">When do you need it? <span>*</span></label>
+              <select id="custom-timeline" name="timeline" required>
+                <option value="">Choose a timeline</option>
+                <option>As soon as possible</option>
+                <option>Within 2 weeks</option>
+                <option>Within 1 month</option>
+                <option>Within 2–3 months</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="custom-details">Describe the project <span>*</span></label>
+            <textarea id="custom-details" name="details" rows="7" required maxlength="3000" placeholder="What should the website or system do? Who will use it? What pages or features do you need? Do you already have a logo, content or domain?"></textarea>
+            <span class="field-hint">At least 20 characters. Mention anything with a deadline — an event, term opening, launch or reporting date.</span>
+          </div>
+
+          <label class="hp-field" aria-hidden="true">
+            Website
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+          </label>
+
+          <label class="check-line">
+            <input type="checkbox" id="custom-consent" name="consent">
+            <span>I am happy for Daniel to contact me about this brief. I understand this is a request for a quote, not a confirmed booking.</span>
+          </label>
+
+          <div class="form-error" id="custom-error" role="alert" hidden></div>
+          <button class="btn btn-primary btn-lg" id="custom-submit" type="submit">
+            <svg class="icon icon-18"><use href="#icon-arrow-right"></use></svg>
+            <span>Send my project brief</span>
+          </button>
+          <p class="form-privacy"><svg class="icon icon-14"><use href="#icon-lock"></use></svg> Your brief is stored securely and used only to prepare your quote.</p>
+        </form>
+      </div>
+
+      <div class="custom-success" id="custom-success" hidden>
+        <span class="success-check"><svg class="icon"><use href="#icon-check"></use></svg></span>
+        <h2>Your brief is with me.</h2>
+        <p>Reference <strong id="custom-ref"></strong>. I will review it and reply within one working day. To speed things up, send the prepared summary on WhatsApp now.</p>
+        <div class="custom-success-actions">
+          <a class="btn btn-whatsapp btn-lg" id="custom-wa" href="#" target="_blank" rel="noopener"><svg class="icon icon-18"><use href="#icon-whatsapp"></use></svg> Send on WhatsApp</a>
+          <a class="btn btn-outline" href="{{ url_for('home') }}">Browse projects instead</a>
+        </div>
+        <p class="custom-success-note">You can also email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>.</p>
+      </div>
+    </div>
+
+    <aside class="custom-side">
+      <div class="custom-side-card">
+        <div class="custom-side-head">
+          <span class="about-monogram about-monogram-sm">DS</span>
+          <div><strong>{{ site.name }}</strong><span>{{ site.role }}</span></div>
+        </div>
+        <p>I build with Python, Flask, JavaScript, HTML and CSS. If you are not sure what technology you need, that is part of what we figure out together.</p>
+        <div class="custom-contact-list">
+          <a href="tel:{{ site.phone_tel }}"><svg class="icon icon-16"><use href="#icon-phone"></use></svg>{{ site.phone_display }}</a>
+          <a href="mailto:{{ site.email }}"><svg class="icon icon-16"><use href="#icon-mail"></use></svg>{{ site.email }}</a>
+          <span><svg class="icon icon-16"><use href="#icon-pin"></use></svg>{{ site.location }}</span>
+        </div>
+        <a class="btn btn-whatsapp btn-block" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-whatsapp"></use></svg> Chat on WhatsApp</a>
+      </div>
+
+      <div class="custom-side-card custom-side-light">
+        <h3>What makes a good brief?</h3>
+        <ul class="custom-tips">
+          <li><span>1</span><p><strong>Who is it for?</strong> Customers, students, staff, members or the public.</p></li>
+          <li><span>2</span><p><strong>What must it do?</strong> Sell, book, record, report, showcase or collect enquiries.</p></li>
+          <li><span>3</span><p><strong>What exists already?</strong> Logo, photos, domain, hosting, an old website or a spreadsheet.</p></li>
+          <li><span>4</span><p><strong>What is the deadline?</strong> A date that matters, not just “soon”.</p></li>
+        </ul>
+      </div>
+
+      <div class="custom-side-card custom-side-amber">
+        <svg class="icon icon-18"><use href="#icon-shield"></use></svg>
+        <p><strong>No pressure, no auto-charge.</strong> The brief is free. If we are not a fit, I will tell you honestly and point you in a useful direction.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/custom.js') }}" defer></script>
+{% endblock %}

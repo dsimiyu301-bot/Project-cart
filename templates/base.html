@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WebsiteStore— Websites & Systems by Daniel Simiyu{% endblock %}</title>
+  <meta name="description" content="{% block description %}Browse fixed-price websites, online stores and management systems built by Daniel Wanjala Simiyu in Kitale, Kenya. Add a project to your cart and request it in minutes.{% endblock %}">
+  <meta name="theme-color" content="#f68b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebsiteStore">
+  <meta property="og:title" content="{% block og_title %}WebsiteStore — Websites & Systems by Daniel Simiyu{% endblock %}">
+  <meta property="og:description" content="Fixed-price project packages. Choose a build, add it to your cart, and request it on WhatsApp.">
+  <meta property="og:image" content="{{ url_for('static', filename='img/logo.svg', _external=True) }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include '_icons.html' %}
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-item"><svg class="icon icon-14"><use href="#icon-pin"></use></svg> {{ site.location }}</span>
+        <span class="topbar-item topbar-hours"><svg class="icon icon-14"><use href="#icon-clock"></use></svg> Mon–Sat, 8am–6pm</span>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-item" href="tel:{{ site.phone_tel }}"><svg class="icon icon-14"><use href="#icon-phone"></use></svg> {{ site.phone_display }}</a>
+        <a class="topbar-item" href="mailto:{{ site.email }}"><svg class="icon icon-14"><use href="#icon-mail"></use></svg> {{ site.email }}</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container header-main-inner">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="WebsiteStorehome">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 9h18l-2 17H9L7 9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m13 17-2 2 2 2M19 17l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Website<span>Store</span></strong>
+            <small>by Daniel Simiyu</small>
+          </span>
+        </a>
+
+        <form class="header-search" action="{{ url_for('home') }}" method="get" role="search">
+          <label class="visually-hidden" for="site-search">Search projects</label>
+          <span class="search-icon"><svg class="icon"><use href="#icon-search"></use></svg></span>
+          <input id="site-search" type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search projects, e.g. school system or online store" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="header-actions">
+          <a class="header-action account-action" href="{{ url_for('admin_login_page') }}">
+            <svg class="icon"><use href="#icon-user"></use></svg>
+            <span><small>Manage</small>Admin</span>
+          </a>
+          <a class="header-action help-action" href="{{ url_for('custom_page') }}">
+            <svg class="icon"><use href="#icon-message"></use></svg>
+            <span><small>Need custom?</small>Talk to me</span>
+          </a>
+          <a class="header-action cart-action" href="{{ url_for('cart_page') }}" aria-label="Open project cart">
+            <span class="cart-icon-wrap">
+              <svg class="icon"><use href="#icon-cart"></use></svg>
+              <span class="cart-count" data-cart-count hidden>0</span>
+            </span>
+            <span><small>Your projects</small>Cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="catbar" aria-label="Project categories">
+      <div class="container catbar-inner">
+        <a class="catbar-link {% if not request.args.get('category') and request.endpoint == 'home' %}is-active{% endif %}" href="{{ url_for('home') }}">All projects</a>
+        {% for category in nav_categories %}
+          <a class="catbar-link {% if request.args.get('category') == category.slug %}is-active{% endif %}" href="{{ url_for('home', category=category.slug) }}">{{ category.name }}</a>
+        {% endfor %}
+        <a class="catbar-link catbar-custom" href="{{ url_for('custom_page') }}"><svg class="icon icon-14"><use href="#icon-spark"></use></svg> Request custom build</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="{{ url_for('home') }}">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 9h18l-2 17H9L7 9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m13 17-2 2 2 2M19 17l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>Website<span>Store</span></strong><small>by Daniel Simiyu</small></span>
+        </a>
+        <p>A project shop for professional website without guesswork. Fixed prices, clear timelines, honest advice.</p>
+        <div class="footer-status"><span class="status-dot"></span> Available for new projects</div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Shop projects</h3>
+        <ul>
+          {% for category in nav_categories[:5] %}
+            <li><a href="{{ url_for('home', category=category.slug) }}">{{ category.name }}</a></li>
+          {% endfor %}
+          <li><a href="{{ url_for('home') }}">View all projects</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="{{ url_for('custom_page') }}">Request a custom build</a></li>
+          <li><a href="{{ url_for('cart_page') }}">Your project cart</a></li>
+          <li><a href="{{ url_for('home') }}#how-it-works">How ordering works</a></li>
+          <li><a href="{{ url_for('home') }}#about">About Daniel</a></li>
+          <li><a href="{{ url_for('admin_login_page') }}">Admin sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h3>Talk to Daniel</h3>
+        <a href="tel:{{ site.phone_tel }}"><svg class="icon icon-16"><use href="#icon-phone"></use></svg>{{ site.phone_display }}</a>
+        <a href="mailto:{{ site.email }}"><svg class="icon icon-16"><use href="#icon-mail"></use></svg>{{ site.email }}</a>
+        <span><svg class="icon icon-16"><use href="#icon-pin"></use></svg>{{ site.location }}</span>
+        <a class="footer-wa" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-whatsapp"></use></svg>Chat on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} WebsiteStore · Built by {{ site.name }} in Kitale, Kenya.</p>
+      <p>No online payment is taken here. We confirm scope first, then agree on a {{ deposit_rate_percent }}% deposit.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='js/store.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

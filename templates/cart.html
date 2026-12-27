@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Your Project Cart — WebsiteStore{% endblock %}
+{% block description %}Review the website and system packages you have selected, see the total and estimated build time, then send your request.{% endblock %}
+{% block body_class %}page-cart{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container">
+    <nav class="breadcrumbs breadcrumbs-light" aria-label="Breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a>
+      <svg class="icon icon-12"><use href="#icon-arrow-right"></use></svg>
+      <span>Project cart</span>
+    </nav>
+    <div class="page-hero-row">
+      <div>
+        <span class="eyebrow eyebrow-dark">Your selection</span>
+        <h1>Project cart</h1>
+        <p>Check the packages you want, then send a request. No payment is taken online.</p>
+      </div>
+      <span class="page-hero-icon"><svg class="icon"><use href="#icon-cart"></use></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="cart-section" data-cart-page>
+  <div class="container">
+    <div class="cart-layout">
+      <div class="cart-items-panel">
+        <div class="cart-panel-head">
+          <h2>Selected projects <span class="cart-item-count" data-cart-item-count>0</span></h2>
+          <a class="text-link text-link-muted" href="{{ url_for('home') }}"><svg class="icon icon-14"><use href="#icon-arrow-left"></use></svg> Continue shopping</a>
+        </div>
+
+        <div id="cart-loading" class="cart-loading">
+          <div class="skeleton skeleton-row"></div>
+          <div class="skeleton skeleton-row"></div>
+        </div>
+
+        <div id="cart-items" class="cart-items" hidden></div>
+
+        <div id="cart-empty" class="empty-state cart-empty" hidden>
+          <span class="empty-icon"><svg class="icon"><use href="#icon-cart"></use></svg></span>
+          <h3>Your cart is waiting for a project</h3>
+          <p>Browse the shop and add a website or system package to see the price and build time here.</p>
+          <a class="btn btn-primary" href="{{ url_for('home') }}">Browse project packages</a>
+          <button class="btn btn-outline" type="button" data-clear-cart>Clear saved cart</button>
+        </div>
+
+        <div class="cart-notes">
+          <div><svg class="icon icon-18"><use href="#icon-check"></use></svg><p><strong>One project, one build.</strong> Each package is a one-off service, so quantities do not apply. Add two packages to request two builds.</p></div>
+          <div><svg class="icon icon-18"><use href="#icon-clock"></use></svg><p><strong>Build time is cumulative.</strong> The estimated total assumes the projects are delivered one after another, not in parallel.</p></div>
+          <div><svg class="icon icon-18"><use href="#icon-shield"></use></svg><p><strong>Prices refresh when you open this page.</strong> The final scope and price are always confirmed in writing before work starts.</p></div>
+        </div>
+      </div>
+
+      <aside class="cart-summary" aria-label="Cart summary">
+        <div class="summary-card">
+          <h2>Request summary</h2>
+          <div class="summary-line"><span>Projects</span><strong data-summary-count>0</strong></div>
+          <div class="summary-line"><span>Package subtotal</span><strong data-summary-subtotal>KSh 0</strong></div>
+          <div class="summary-line summary-line-muted"><span>{{ deposit_rate_percent }}% deposit to start</span><strong data-summary-deposit>KSh 0</strong></div>
+          <div class="summary-line summary-line-muted"><span>Balance after deposit</span><strong data-summary-balance>KSh 0</strong></div>
+          <div class="summary-divider"></div>
+          <div class="summary-line summary-line-total"><span>Estimated build time</span><strong data-summary-days>0 days</strong></div>
+          <p class="summary-note"><svg class="icon icon-14"><use href="#icon-clock"></use></svg> Starting after content and deposit. Final schedule confirmed in writing.</p>
+          <a class="btn btn-primary btn-block btn-lg" id="checkout-btn" href="{{ url_for('checkout_page') }}">Proceed to checkout <svg class="icon icon-18"><use href="#icon-arrow-right"></use></svg></a>
+          <a class="summary-wa" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-whatsapp"></use></svg> Ask Daniel a question first</a>
+        </div>
+        <div class="summary-help">
+          <svg class="icon icon-18"><use href="#icon-lock"></use></svg>
+          <p><strong>No payment details needed.</strong> Checkout sends a request, not a payment. We agree the scope and deposit separately.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cart.js') }}" defer></script>
+{% endblock %}

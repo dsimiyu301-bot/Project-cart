@@ -1,0 +1,50 @@
+<article class="project-card">
+  <a class="project-card-media" href="{{ url_for('project_detail', slug=project.slug) }}" aria-label="View {{ project.title }}">
+    <img src="{{ project.image or url_for('static', filename='img/project-placeholder.svg') }}" alt="{{ project.title }} project preview" loading="lazy">
+    {% if project.badge %}
+      <span class="project-badge">{{ project.badge }}</span>
+    {% endif %}
+    {% if project.old_price %}
+      <span class="project-save">Save {{ (project.old_price - project.price)|kes }}</span>
+    {% endif %}
+  </a>
+  <div class="project-card-body">
+    <span class="project-category">{{ project.category_name }}</span>
+    <h3 class="project-card-title"><a href="{{ url_for('project_detail', slug=project.slug) }}">{{ project.title }}</a></h3>
+    <p class="project-card-tagline">{{ project.tagline }}</p>
+    {% if project.demo_url %}
+      <a class="project-demo-link" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" aria-label="View live {{ project.title }} project">
+        View live project <svg class="icon icon-12"><use href="#icon-arrow-right"></use></svg>
+      </a>
+    {% endif %}
+    <div class="project-tech">
+      {% for tech in project.tech_list[:3] %}
+        <span>{{ tech }}</span>
+      {% endfor %}
+    </div>
+    <div class="project-card-bottom">
+      <div class="project-price-block">
+        {% if project.old_price %}<span class="old-price">{{ project.old_price|kes }}</span>{% endif %}
+        <strong>{{ project.price|kes }}</strong>
+        <small><svg class="icon icon-12"><use href="#icon-clock"></use></svg> {{ project.delivery_days }} day{% if project.delivery_days != 1 %}s{% endif %}</small>
+      </div>
+      <button
+        class="btn btn-add"
+        type="button"
+        data-add-to-cart
+        data-id="{{ project.id }}"
+        data-slug="{{ project.slug }}"
+        data-title="{{ project.title }}"
+        data-price="{{ project.price }}"
+        data-days="{{ project.delivery_days }}"
+        data-image="{{ project.image }}"
+        data-demo-url="{{ project.demo_url }}"
+        data-category="{{ project.category_name }}"
+        aria-label="Add {{ project.title }} to cart"
+      >
+        <svg class="icon icon-16"><use href="#icon-plus"></use></svg>
+        <span>Add</span>
+      </button>
+    </div>
+  </div>
+</article>

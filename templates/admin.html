@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Admin Dashboard — WebsiteStore</title>
+  <meta name="theme-color" content="#18212f">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body" data-admin-page>
+  {% include '_icons.html' %}
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-head">
+        <a class="brand brand-footer" href="{{ url_for('home') }}">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 9h18l-2 17H9L7 9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m13 17-2 2 2 2M19 17l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>Website<span>Store</span></strong><small>Admin workspace</small></span>
+        </a>
+        <button class="admin-sidebar-close" type="button" data-admin-sidebar-close aria-label="Close menu"><svg class="icon"><use href="#icon-close"></use></svg></button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <span class="admin-nav-label">Workspace</span>
+        <button class="admin-nav-item is-active" type="button" data-admin-view="overview"><svg class="icon"><use href="#icon-dashboard"></use></svg><span>Overview</span></button>
+        <button class="admin-nav-item" type="button" data-admin-view="projects"><svg class="icon"><use href="#icon-box"></use></svg><span>Projects</span><em data-nav-count="projects">0</em></button>
+        <button class="admin-nav-item" type="button" data-admin-view="orders"><svg class="icon"><use href="#icon-cart"></use></svg><span>Orders</span><em data-nav-count="new-orders">0</em></button>
+        <button class="admin-nav-item" type="button" data-admin-view="requests"><svg class="icon"><use href="#icon-message"></use></svg><span>Custom briefs</span><em data-nav-count="new-requests">0</em></button>
+        <span class="admin-nav-label">Manage</span>
+        <button class="admin-nav-item" type="button" data-admin-view="settings"><svg class="icon"><use href="#icon-settings"></use></svg><span>Settings</span></button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-sidebar-user">
+          <span class="admin-avatar">{{ (session.get('admin_name') or 'D')[0]|upper }}</span>
+          <div><strong>{{ session.get('admin_name', 'Admin') }}</strong><span>{{ session.get('admin_email', '') }}</span></div>
+        </div>
+        <a class="admin-side-link" href="{{ url_for('home') }}" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-external"></use></svg> View storefront</a>
+        <button class="admin-side-link admin-logout" type="button" data-admin-logout><svg class="icon icon-16"><use href="#icon-logout"></use></svg> Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-overlay" data-admin-sidebar-close hidden></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="admin-menu-btn" type="button" data-admin-sidebar-open aria-label="Open menu"><svg class="icon"><use href="#icon-menu"></use></svg></button>
+          <div>
+            <h1 data-admin-title>Overview</h1>
+            <p data-admin-subtitle>Everything happening in your project shop.</p>
+          </div>
+        </div>
+        <div class="admin-topbar-right">
+          <a class="admin-topbar-btn" href="{{ url_for('home') }}" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-external"></use></svg><span>View site</span></a>
+          <button class="admin-topbar-btn admin-notify" type="button" data-admin-view="orders" aria-label="View new orders">
+            <svg class="icon icon-16"><use href="#icon-message"></use></svg>
+            <span class="admin-notify-dot" data-notify-dot hidden></span>
+          </button>
+          <div class="admin-topbar-user">
+            <span class="admin-avatar admin-avatar-sm">{{ (session.get('admin_name') or 'D')[0]|upper }}</span>
+            <span>{{ session.get('admin_name', 'Admin') }}</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-view is-active" data-admin-panel="overview">
+          <div class="admin-welcome">
+            <div>
+              <span class="section-kicker">Admin overview</span>
+              <h2>Welcome back, {{ session.get('admin_name', 'Daniel').split(' ')[0] }}.</h2>
+              <p>Here is the current state of WebsiteStore. New request first, everything else follows.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-new-project><svg class="icon icon-16"><use href="#icon-plus"></use></svg> Add project</button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-icon stat-orange"><svg class="icon"><use href="#icon-cart"></use></svg></span>
+              <div><span>Total orders</span><strong data-stat="orders">—</strong><small><b data-stat="new_orders">0</b> new requests</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-green"><svg class="icon"><use href="#icon-chart"></use></svg></span>
+              <div><span>Active pipeline</span><strong data-stat="pipeline">—</strong><small>Value of open requests</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-blue"><svg class="icon"><use href="#icon-message"></use></svg></span>
+              <div><span>Custom briefs</span><strong data-stat="requests">—</strong><small><b data-stat="new_requests">0</b> awaiting reply</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-purple"><svg class="icon"><use href="#icon-box"></use></svg></span>
+              <div><span>Live projects</span><strong data-stat="active_projects">—</strong><small>of <b data-stat="projects">0</b> total</small></div>
+            </article>
+          </div>
+
+          <div class="admin-overview-grid">
+            <article class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Recent order requests</h2><p>The latest people who added projects to their cart and checked out.</p></div>
+                <button class="text-link" type="button" data-admin-view="orders">View all <svg class="icon icon-14"><use href="#icon-arrow-right"></use></svg></button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table admin-table-compact">
+                  <thead><tr><th>Reference</th><th>Client</th><th>Value</th><th>Status</th></tr></thead>
+                  <tbody data-recent-orders><tr><td colspan="4" class="admin-empty-cell">Loading…</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+
+            <aside class="admin-side-stack">
+              <article class="admin-card admin-quick-card">
+                <h2>Quick actions</h2>
+                <button type="button" data-new-project><span class="quick-icon"><svg class="icon icon-16"><use href="#icon-plus"></use></svg></span><div><strong>Add a new project</strong><span>Publish a package with price and timeline.</span></div><svg class="icon icon-16 quick-arrow"><use href="#icon-arrow-right"></use></svg></button>
+                <button type="button" data-admin-view="orders"><span class="quick-icon"><svg class="icon icon-16"><use href="#icon-cart"></use></svg></span><div><strong>Review new orders</strong><span>Follow up before the lead goes cold.</span></div><svg class="icon icon-16 quick-arrow"><use href="#icon-arrow-right"></use></svg></button>
+                <button type="button" data-admin-view="settings"><span class="quick-icon"><svg class="icon icon-16"><use href="#icon-lock"></use></svg></span><div><strong>Change your password</strong><span>Keep the admin account secure.</span></div><svg class="icon icon-16 quick-arrow"><use href="#icon-arrow-right"></use></svg></button>
+              </article>
+              <article class="admin-card admin-tip-card">
+                <span class="admin-tip-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+                <h3>Keep prices current.</h3>
+                <p>Every project card on the storefront updates the moment you save a price here. No code changes needed.</p>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="admin-view" data-admin-panel="projects" hidden>
+          <div class="admin-view-head">
+            <div><span class="section-kicker">Shop inventory</span><h2>Project packages</h2><p>These are the products clients browse, price and add to their cart.</p></div>
+            <button class="btn btn-primary" type="button" data-new-project><svg class="icon icon-16"><use href="#icon-plus"></use></svg> Add project</button>
+          </div>
+          <div class="admin-toolbar">
+            <div class="admin-search"><svg class="icon icon-16"><use href="#icon-search"></use></svg><input type="search" placeholder="Search projects…" data-project-search aria-label="Search projects"></div>
+            <span class="admin-count" data-project-count>0 projects</span>
+          </div>
+          <article class="admin-card admin-table-card">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Project</th><th>Category</th><th>Price</th><th>Delivery</th><th>Visibility</th><th>Featured</th><th class="align-right">Actions</th></tr></thead>
+                <tbody data-projects-table><tr><td colspan="7" class="admin-empty-cell">Loading projects…</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="admin-view" data-admin-panel="orders" hidden>
+          <div class="admin-view-head">
+            <div><span class="section-kicker">Client requests</span><h2>Orders</h2><p>Every checkout is a request for a conversation, not a payment. Follow up on WhatsApp.</p></div>
+            <button class="btn btn-outline" type="button" data-refresh-orders><svg class="icon icon-16"><use href="#icon-refresh"></use></svg> Refresh</button>
+          </div>
+          <div class="admin-toolbar">
+            <div class="admin-filter"><label for="order-status-filter">Status</label><select id="order-status-filter" data-order-filter><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+            <span class="admin-count" data-order-count>0 orders</span>
+          </div>
+          <article class="admin-card admin-table-card">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Reference</th><th>Client</th><th>Projects</th><th>Value</th><th>Deposit</th><th>Status</th><th>Received</th><th class="align-right">Actions</th></tr></thead>
+                <tbody data-orders-table><tr><td colspan="8" class="admin-empty-cell">Loading orders…</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="admin-view" data-admin-panel="requests" hidden>
+          <div class="admin-view-head">
+            <div><span class="section-kicker">Custom builds</span><h2>Custom project briefs</h2><p>People who asked for something outside the listed packages.</p></div>
+            <button class="btn btn-outline" type="button" data-refresh-requests><svg class="icon icon-16"><use href="#icon-refresh"></use></svg> Refresh</button>
+          </div>
+          <div class="admin-toolbar"><span class="admin-count" data-request-count>0 briefs</span></div>
+          <article class="admin-card admin-table-card">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Reference</th><th>Client</th><th>Project type</th><th>Budget</th><th>Timeline</th><th>Status</th><th>Received</th><th class="align-right">Actions</th></tr></thead>
+                <tbody data-requests-table><tr><td colspan="8" class="admin-empty-cell">Loading briefs…</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="admin-view" data-admin-panel="settings" hidden>
+          <div class="admin-view-head">
+            <div><span class="section-kicker">Account &amp; security</span><h2>Settings</h2><p>Manage access to the admin dashboard.</p></div>
+          </div>
+          <div class="admin-settings-grid">
+            <article class="admin-card">
+              <div class="admin-card-head"><div><h2>Administrator</h2><p>The account currently signed in.</p></div><span class="status-chip status-contacted">Active</span></div>
+              <div class="settings-profile">
+                <span class="admin-avatar admin-avatar-lg">{{ (session.get('admin_name') or 'D')[0]|upper }}</span>
+                <div><strong>{{ session.get('admin_name', 'Admin') }}</strong><span>{{ session.get('admin_email', '') }}</span></div>
+              </div>
+              <div class="settings-note"><svg class="icon icon-16"><use href="#icon-shield"></use></svg><p>The password is stored as a salted hash. Nobody can read it from the database.</p></div>
+            </article>
+
+            <article class="admin-card">
+              <div class="admin-card-head"><div><h2>Change password</h2><p>Use at least 8 characters with one letter and one number.</p></div></div>
+              <form id="password-form" class="admin-form">
+                <div class="field"><label for="current-password">Current password</label><input id="current-password" name="current_password" type="password" autocomplete="current-password" required></div>
+                <div class="field"><label for="new-password">New password</label><input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" required></div>
+                <div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required></div>
+                <div class="form-error" id="password-error" role="alert" hidden></div>
+                <button class="btn btn-primary" type="submit" id="password-submit"><svg class="icon icon-16"><use href="#icon-lock"></use></svg> Update password</button>
+              </form>
+            </article>
+
+            <article class="admin-card">
+              <div class="admin-card-head"><div><h2>Store contact details</h2><p>These are displayed on the storefront.</p></div></div>
+              <dl class="settings-list">
+                <div><dt>Owner</dt><dd>{{ site.name }}</dd></div>
+                <div><dt>Email</dt><dd>{{ site.email }}</dd></div>
+                <div><dt>Phone</dt><dd>{{ site.phone_display }}</dd></div>
+                <div><dt>WhatsApp</dt><dd>+{{ site.whatsapp }}</dd></div>
+                <div><dt>Location</dt><dd>{{ site.location }}</dd></div>
+              </dl>
+              <p class="settings-help">To change these, edit the <code>OWNER</code> values at the top of <code>app.py</code> or set the matching environment variables.</p>
+            </article>
+
+            <article class="admin-card admin-danger-card">
+              <div class="admin-card-head"><div><h2>Session</h2><p>Sign out of this browser when you are done.</p></div></div>
+              <p>Admin sessions expire when you close the session or sign out. Always sign out on a shared computer.</p>
+              <button class="btn btn-outline" type="button" data-admin-logout><svg class="icon icon-16"><use href="#icon-logout"></use></svg> Sign out</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Project editor -->
+  <div class="admin-modal" id="project-modal" hidden>
+    <div class="admin-modal-overlay" data-close-project-modal></div>
+    <div class="admin-modal-dialog admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="admin-modal-head">
+        <div><h2 id="project-modal-title">Add project</h2><p>Changes appear on the storefront immediately.</p></div>
+        <button class="admin-modal-close" type="button" data-close-project-modal aria-label="Close"><svg class="icon"><use href="#icon-close"></use></svg></button>
+      </div>
+      <form id="project-form" class="admin-form">
+        <input type="hidden" name="id" id="project-id">
+        <div class="admin-form-grid">
+          <div class="field field-span-2"><label for="project-title">Project title <span>*</span></label><input id="project-title" name="title" required maxlength="120"></div>
+          <div class="field"><label for="project-category">Category <span>*</span></label><select id="project-category" name="category_slug" required>{% for category in nav_categories %}<option value="{{ category.slug }}">{{ category.name }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="project-slug">Slug <small>URL name</small></label><input id="project-slug" name="slug" maxlength="80" placeholder="auto-from-title"></div>
+          <div class="field field-span-2"><label for="project-tagline">Tagline <span>*</span></label><input id="project-tagline" name="tagline" required maxlength="180"></div>
+          <div class="field field-span-2"><label for="project-description">Description <span>*</span></label><textarea id="project-description" name="description" rows="5" required maxlength="6000"></textarea><span class="field-hint">Separate paragraphs with a blank line.</span></div>
+          <div class="field"><label for="project-price">Price (KSh) <span>*</span></label><input id="project-price" name="price" type="number" min="1000" max="10000000" step="500" required></div>
+          <div class="field"><label for="project-old-price">Old price (KSh) <small>Optional</small></label><input id="project-old-price" name="old_price" type="number" min="0" max="20000000" step="500"></div>
+          <div class="field"><label for="project-days">Delivery days <span>*</span></label><input id="project-days" name="delivery_days" type="number" min="1" max="365" required></div>
+          <div class="field"><label for="project-revisions">Revision rounds</label><input id="project-revisions" name="revisions" type="number" min="0" max="20" value="2"></div>
+          <div class="field"><label for="project-support">Support days</label><input id="project-support" name="support_days" type="number" min="0" max="365" value="30"></div>
+          <div class="field"><label for="project-badge">Badge <small>Optional</small></label><input id="project-badge" name="badge" maxlength="40" placeholder="e.g. Popular"></div>
+          <div class="field field-span-2"><label for="project-image">Image path or URL <span>*</span></label><input id="project-image" name="image" maxlength="500" placeholder="/static/img/projects/my-project.svg"><span class="field-hint">Use a file in <code>static/img/projects/</code> or a full https image URL.</span></div>
+          <div class="field field-span-2"><label for="project-demo-url">Live project URL <small>Optional</small></label><input id="project-demo-url" name="demo_url" type="url" maxlength="2000" placeholder="https://school.example.com"><span class="field-hint">Add the secure https:// link to the working project. Customers can open it from the project card and cart.</span></div>
+          <div class="field"><label for="project-tech">Tech stack <small>Comma separated</small></label><input id="project-tech" name="tech" placeholder="Python / Flask, SQLite, JavaScript"><span class="field-hint">Shown as small tags on the card.</span></div>
+          <div class="field"><label for="project-features">Features <small>One per line</small></label><textarea id="project-features" name="features" rows="5" required placeholder="Responsive design&#10;Admin dashboard&#10;Source code included"></textarea></div>
+          <div class="field field-check"><label class="check-line"><input type="checkbox" id="project-featured" name="featured"><span>Feature on the home page</span></label></div>
+          <div class="field field-check"><label class="check-line"><input type="checkbox" id="project-active" name="active" checked><span>Visible on the storefront</span></label></div>
+        </div>
+        <div class="form-error" id="project-error" role="alert" hidden></div>
+        <div class="admin-modal-actions">
+          <button class="btn btn-outline" type="button" data-close-project-modal>Cancel</button>
+          <button class="btn btn-primary" type="submit" id="project-submit"><svg class="icon icon-16"><use href="#icon-check"></use></svg> Save project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order detail -->
+  <div class="admin-modal" id="order-modal" hidden>
+    <div class="admin-modal-overlay" data-close-order-modal></div>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="admin-modal-head">
+        <div><h2 id="order-modal-title">Order details</h2><p data-order-modal-ref></p></div>
+        <button class="admin-modal-close" type="button" data-close-order-modal aria-label="Close"><svg class="icon"><use href="#icon-close"></use></svg></button>
+      </div>
+      <div class="order-detail" data-order-detail></div>
+      <div class="admin-modal-actions">
+        <button class="btn btn-outline" type="button" data-close-order-modal>Close</button>
+        <a class="btn btn-whatsapp" data-order-wa href="#" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-whatsapp"></use></svg> Message client</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request detail -->
+  <div class="admin-modal" id="request-modal" hidden>
+    <div class="admin-modal-overlay" data-close-request-modal></div>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+      <div class="admin-modal-head">
+        <div><h2 id="request-modal-title">Custom brief</h2><p data-request-modal-ref></p></div>
+        <button class="admin-modal-close" type="button" data-close-request-modal aria-label="Close"><svg class="icon"><use href="#icon-close"></use></svg></button>
+      </div>
+      <div class="request-detail" data-request-detail></div>
+      <div class="admin-modal-actions">
+        <button class="btn btn-outline" type="button" data-close-request-modal>Close</button>
+        <a class="btn btn-whatsapp" data-request-wa href="#" target="_blank" rel="noopener"><svg class="icon icon-16"><use href="#icon-whatsapp"></use></svg> Message client</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Request Received — {{ order.ref }} | WebsiteStore{% endblock %}
+{% block description %}Your project request has been saved. Send the prepared summary to Daniel on WhatsApp to continue.{% endblock %}
+{% block body_class %}page-success{% endblock %}
+
+{% block content %}
+<section class="success-section" data-success-page data-new-order="{{ 'true' if request.args.get('new') else 'false' }}">
+  <div class="container success-container">
+    <div class="success-hero">
+      <span class="success-check"><svg class="icon"><use href="#icon-check"></use></svg></span>
+      <span class="section-kicker">Request saved</span>
+      <h1>Thank you, {{ order.name.split(' ')[0] }}. Your project request is in.</h1>
+      <p>Your reference is <strong class="success-ref">{{ order.ref }}</strong>. Nothing has been charged. The next step is to send the prepared summary on WhatsApp so we can confirm the scope.</p>
+      <div class="success-actions">
+        <a class="btn btn-whatsapp btn-lg" href="{{ order.whatsapp_url }}" target="_blank" rel="noopener">
+          <svg class="icon icon-18"><use href="#icon-whatsapp"></use></svg>
+          Continue on WhatsApp
+        </a>
+        <a class="btn btn-outline btn-lg" href="{{ url_for('home') }}">Back to projects</a>
+      </div>
+      <p class="success-small">Keep your reference: <strong>{{ order.ref }}</strong>. If WhatsApp does not open, call <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </div>
+
+    <div class="success-grid">
+      <div class="success-card">
+        <div class="success-card-head">
+          <h2>Request summary</h2>
+          <span class="status-chip status-new">{{ order.status|replace('_', ' ')|title }}</span>
+        </div>
+        <div class="success-items">
+          {% for item in order['items'] %}
+            <div class="success-item">
+              <img src="{{ item.image or url_for('static', filename='img/project-placeholder.svg') }}" alt="">
+              <div>
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.category }} · {{ item.delivery_days }} days</span>
+              </div>
+              <b>{{ item.price|kes }}</b>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-line"><span>Package subtotal</span><strong>{{ order.subtotal|kes }}</strong></div>
+        <div class="summary-line summary-line-muted"><span>{{ deposit_rate_percent }}% deposit to start</span><strong>{{ order.deposit|kes }}</strong></div>
+        <div class="summary-line summary-line-muted"><span>Balance after deposit</span><strong>{{ (order.subtotal - order.deposit)|kes }}</strong></div>
+        <div class="summary-line summary-line-total"><span>Estimated build time</span><strong>{{ order.timeline_days }} days</strong></div>
+      </div>
+
+      <div class="success-side">
+        <div class="success-card">
+          <h2>Your details</h2>
+          <div class="success-contact">
+            <div><span>Name</span><strong>{{ order.name }}</strong></div>
+            <div><span>Phone</span><strong>{{ order.phone }}</strong></div>
+            <div><span>Email</span><strong>{{ order.email }}</strong></div>
+            {% if order.company %}<div><span>Business</span><strong>{{ order.company }}</strong></div>{% endif %}
+            <div><span>Submitted</span><strong>{{ order.created_at|short_date }}</strong></div>
+          </div>
+          {% if order.notes %}
+            <div class="success-notes"><span>Your notes</span><p>{{ order.notes }}</p></div>
+          {% endif %}
+        </div>
+
+        <div class="success-next">
+          <h3>What happens next</h3>
+          <ol>
+            <li><span>1</span><div><strong>Send the WhatsApp message</strong><p>Your project list and totals are already written for you.</p></div></li>
+            <li><span>2</span><div><strong>We confirm the scope</strong><p>Pages, features, content and the exact delivery date.</p></div></li>
+            <li><span>3</span><div><strong>Deposit and kick-off</strong><p>A {{ deposit_rate_percent }}% deposit reserves your slot, then the build starts.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-question">
+      <svg class="icon icon-18"><use href="#icon-message"></use></svg>
+      <p>Something missing from your request? <a href="{{ url_for('custom_page') }}">Send a custom brief</a> or reply directly on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/success.js') }}" defer></script>
+{% endblock %}
