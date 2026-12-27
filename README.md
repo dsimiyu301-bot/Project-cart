@@ -371,6 +371,17 @@ Admin write requests require the `X-CSRF-Token` header. The admin frontend obtai
 
 This Flask application can run on any Python host. Use PostgreSQL on Vercel because Vercel Functions do not provide durable local file storage. The app continues to use SQLite for local development unless `DATABASE_URL` is set.
 
+### Render (free trial)
+
+The root `render.yaml` defines a free Python web service and a free PostgreSQL database in Frankfurt.
+
+1. Push the latest `main` branch to GitHub.
+2. In Render, choose **New → Blueprint**, connect `dsimiyu301-bot/Project-cart`, and deploy the Blueprint from `render.yaml`.
+3. When prompted, enter the admin email and a strong, unique admin password. Render generates the Flask `SECRET_KEY`; the Blueprint connects the app to PostgreSQL.
+4. After deployment, open the service's `onrender.com` URL, check `/health`, and test the storefront, order submission, and `/admin/login`.
+
+This is a trial setup: the free web service sleeps after 15 minutes without traffic, and the free PostgreSQL database expires 30 days after creation. Upgrade the PostgreSQL database from the Render Dashboard before it expires to keep its data; upgrade the web service too if you want it to stay awake. Keep both resources in the same region. Free databases are limited to 1 GB.
+
 ### Vercel
 
 1. Push the project to a Git provider supported by Vercel, then import that repository as a Vercel project. Keep the project root as the Root Directory; Vercel detects the Flask app in `app.py`.
